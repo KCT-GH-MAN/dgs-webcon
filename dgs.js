@@ -116,8 +116,8 @@ window.__dgsOk=(function(){var h=String(location.hostname).toLowerCase().replace
     w.querySelector('.hd button').addEventListener('click',function(){lsSet('dgs_seen',[]);w.remove()});
     var rw=w.querySelector('.rw'),r=w.querySelector('.row'),st=function(){rw.classList.toggle('more',r.scrollLeft+r.clientWidth<r.scrollWidth-4);rw.classList.toggle('back',r.scrollLeft>4)};
     r.addEventListener('scroll',function(){if(!r._t){r._t=1;requestAnimationFrame(function(){r._t=0;st()})}},{passive:true});
-    w.querySelector('.nx').addEventListener('click',function(){r.scrollBy({left:Math.max(150,r.clientWidth-150),behavior:'smooth'})});
-    w.querySelector('.pv').addEventListener('click',function(){r.scrollBy({left:-Math.max(150,r.clientWidth-150),behavior:'smooth'})});
+    w.querySelector('.nx').addEventListener('click',function(){slide(r,Math.max(150,r.clientWidth-150))});
+    w.querySelector('.pv').addEventListener('click',function(){slide(r,-Math.max(150,r.clientWidth-150))});
     setTimeout(st,50);window.addEventListener('resize',st,{passive:true});
   }
   /* thu tu ngau nhien giu nguyen khi khach bam vao san pham roi quay lai */
@@ -343,6 +343,11 @@ window.__dgsOk=(function(){var h=String(location.hostname).toLowerCase().replace
       setTimeout(close,8000);track('dgs_price_drop',{action:'show',count:n});
     },2500);
   }
+  /* truot ngang muot, chay ca tren iPhone (khong dua vao scroll-behavior) */
+  function slide(el,dx){var a=el.scrollLeft,max=el.scrollWidth-el.clientWidth,b=Math.max(0,Math.min(max,a+dx));if(b===a)return;
+    if(el._sl)cancelAnimationFrame(el._sl);var t0=null,snap=el.style.scrollSnapType;el.style.scrollSnapType='none';
+    var step=function(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/320),e=1-Math.pow(1-p,3);el.scrollLeft=a+(b-a)*e;
+      if(p<1)el._sl=requestAnimationFrame(step);else{el._sl=0;el.style.scrollSnapType=snap}};el._sl=requestAnimationFrame(step)}
   /* ===== anh bia: khung cao theo ty le anh, khong cat chu ===== */
   function bannerFit(){
     var box=document.querySelector('div.aspect-square.rounded-md.overflow-hidden:not(.dgs-catbox)');if(!box)return;
@@ -379,7 +384,7 @@ window.__dgsOk=(function(){var h=String(location.hostname).toLowerCase().replace
       box.addEventListener('scroll',function(){if(!box._nt){box._nt=1;requestAnimationFrame(function(){box._nt=0;navSt()})}},{passive:true});
       wr.addEventListener('click',function(e){var b=e.target.closest('.dgs-catnav');if(!b)return;e.preventDefault();
         var sw=row.firstElementChild?row.firstElementChild.getBoundingClientRect().width:200,step=Math.max(sw,Math.floor(box.clientWidth/sw-1)*sw);
-        box.scrollBy({left:b.classList.contains('next')?step:-step,behavior:'smooth'});track('dgs_cat_arrow',{dir:b.classList.contains('next')?'next':'prev'})});
+        slide(box,b.classList.contains('next')?step:-step);track('dgs_cat_arrow',{dir:b.classList.contains('next')?'next':'prev'})});
       setTimeout(navSt,300)}
     try{if(!sessionStorage.getItem('dgs_catnudge')){sessionStorage.setItem('dgs_catnudge','1');setTimeout(function(){row.classList.add('dgs-nudge');setTimeout(function(){row.classList.remove('dgs-nudge')},1500)},900)}}catch(x){}
   }
