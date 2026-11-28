@@ -18,5 +18,5 @@ window.DGS_CFG = {
 </script>
 <script>
 /* ===== TAI MA CHINH (khong can sua) ===== */
-(function(){if(window.__dgsLoad)return;window.__dgsLoad=1;var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/KCT-GH-MAN/dgs-webcon@main/dgs.js';s.async=true;document.head.appendChild(s)})();
+(function(){if(window.__dgsLoad)return;window.__dgsLoad=1;var R='KCT-GH-MAN/dgs-webcon',K='dgs_ver',v,d=0;try{v=localStorage.getItem(K)}catch(e){}function go(x){if(d)return;d=1;var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/gh/'+R+'@'+(x||'main')+'/dgs.js';s.async=true;document.head.appendChild(s)}var c=window.fetch?fetch('https://raw.githubusercontent.com/'+R+'/main/version.json',{cache:'no-cache'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.v;if(/^[0-9a-f]{7,40}$/.test(n||'')){try{localStorage.setItem(K,n)}catch(e){}return n}}):Promise.reject();c.catch(function(){});if(v)go(v);else{c.then(go,function(){go()});setTimeout(function(){go()},2500)}})();
 </script>

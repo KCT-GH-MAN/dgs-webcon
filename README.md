@@ -2,8 +2,8 @@
 
 Mã chính của gói trang trí (giao diện kính, dòng chữ chạy, 3 nút liên hệ, nhãn Flash Sale, yêu thích, lời nhắc Flash Deal, giao diện theo mùa, sự kiện GA4).
 
-- `dgs.js`: mã chính (CSS + JS), phát qua jsDelivr:
-  `https://cdn.jsdelivr.net/gh/KCT-GH-MAN/dgs-webcon@main/dgs.js`
+- `dgs.js`: mã chính (CSS + JS), phát qua jsDelivr theo mã commit cố định (không bị lẫn bản cũ).
+- `version.json`: ghi mã commit của bản `dgs.js` đang dùng. Đoạn nạp trong GTM đọc file này từ GitHub (luôn mới), nhớ lại trong trình duyệt khách, rồi tải `https://cdn.jsdelivr.net/gh/KCT-GH-MAN/dgs-webcon@<mã>/dgs.js`. Không đọc được thì tự dùng `@main`.
 - `gtm-tag.html`: mẫu thẻ HTML tùy chỉnh dán vào Google Tag Manager của từng web. Gồm khối cấu hình `window.DGS_CFG` (riêng của mỗi khách) và một dòng tải `dgs.js`.
 
 ## Khóa theo tên miền
@@ -24,8 +24,11 @@ Gói chỉ chạy trên các tên miền có trong danh sách `DGS_ALLOW` ở đ
 
 ## Cập nhật cho tất cả khách
 
-Sửa `dgs.js` trong kho này rồi commit lên `main`. Sau đó xoá bộ nhớ đệm jsDelivr để các web nhận bản mới ngay:
-`https://purge.jsdelivr.net/gh/KCT-GH-MAN/dgs-webcon@main/dgs.js`
+1. Sửa `dgs.js`, commit lên `main`.
+2. Lấy mã commit vừa tạo (`git rev-parse HEAD`), ghi vào `version.json`: `{"v":"<mã>"}`, commit lên `main`.
+3. Khách nhận bản mới ở lần mở trang thứ hai sau khoảng 5 phút (GitHub giữ `version.json` tối đa 5 phút, lần đầu trình duyệt dùng bản đã nhớ).
+
+Lưu ý: đừng trỏ thẳng thẻ GTM vào `@main` — jsDelivr giữ `@main` tới 12 giờ ở máy chủ và 7 ngày ở trình duyệt khách, mỗi máy chủ có thể trả một bản khác nhau.
 
 ## Cấu hình
 
