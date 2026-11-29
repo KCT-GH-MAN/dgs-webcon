@@ -95,7 +95,7 @@ pre{margin:0;padding:14px;max-height:420px;overflow:auto;font:12.5px/1.55 ui-mon
     <fieldset>
       <legend>Giao diện và tính năng</legend>
       <label for="theme">Giao diện theo mùa</label>
-      <select id="theme"><option value="noel">Giáng sinh (mũ Noel, tuyết rơi)</option><option value="tet">Tết (hoa mai, lì xì)</option><option value="">Bình thường</option></select>
+      <select id="theme"><option value="auto" selected>Tự đổi theo lịch (Noel, Tết, 8/3, 30/4, Trung thu, 20/10)</option><option value="noel">Giáng sinh (mũ Noel, tuyết rơi)</option><option value="tet">Tết (hoa mai, lì xì)</option><option value="">Bình thường</option></select>
       <label>Tắt bớt tính năng <span class="hint">(tích vào phần muốn tắt)</span></label>
       <div class="chk" id="off"></div>
       <label class="chk" style="border:0;padding:0;margin-top:12px"><span style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="ga4" checked> Gửi số liệu bấm nút về Google Analytics</span></label>
@@ -123,7 +123,7 @@ pre{margin:0;padding:14px;max-height:420px;overflow:auto;font:12.5px/1.55 ui-mon
 </main>
 <script>
 {
-const FEATS=[['banner','Dòng chữ chạy'],['loc','Sắp xếp và lọc'],['yeuthich','Yêu thích'],['vuaxem','Bạn vừa xem'],['lienhe','Nút Zalo/FB'],['chuong','Nút chuông'],['flash','Lời nhắc Flash'],['chitiet','Trang chi tiết'],['quaylai','Quay lại đúng chỗ'],['toast','Báo deal mới'],['taithem','Tự tải thêm'],['the','Thẻ sản phẩm'],['danhmuc','Gợi ý vuốt danh mục'],['giagiam','Báo giá giảm từ lúc lưu'],['muangay','Thanh Mua ngay (điện thoại)'],['hoizalo','Nút Hỏi qua Zalo'],['lentop','Nút lên đầu trang'],['anhbia','Ảnh bìa hiện đủ, không cắt']];
+const FEATS=[['banner','Dòng chữ chạy'],['loc','Sắp xếp và lọc'],['yeuthich','Yêu thích'],['vuaxem','Bạn vừa xem'],['lienhe','Nút Zalo/FB'],['chuong','Nút chuông'],['flash','Lời nhắc Flash'],['chitiet','Trang chi tiết'],['quaylai','Quay lại đúng chỗ'],['toast','Báo deal mới'],['taithem','Tự tải thêm'],['the','Thẻ sản phẩm'],['danhmuc','Gợi ý vuốt danh mục'],['giagiam','Báo giá giảm từ lúc lưu'],['muangay','Thanh Mua ngay (điện thoại)'],['hoizalo','Nút Hỏi qua Zalo'],['lentop','Nút lên đầu trang'],['anhbia','Ảnh bìa hiện đủ, không cắt'],['roi','Hạt rơi theo mùa']];
 const off=document.getElementById('off');
 off.innerHTML=FEATS.map(([k,t])=>'<label><input type="checkbox" value="'+k+'"> '+t+'</label>').join('');
 const F=['domain','phone','phoneText','zalo','facebook','page','pageText','banner1','banner2','flashTip','flashCard','theme'];
@@ -136,7 +136,7 @@ function build(){
   const v={};F.forEach(k=>v[k]=$(k).value.trim());
   const tat=[...off.querySelectorAll('input:checked')].map(c=>c.value).join(', ');
   const ga=$('ga4').checked;
-  const L=[['phone',v.phone.replace(/[^\d+]/g,''),'SDT de bam goi'],['phoneText',v.phoneText,'SDT hien tren dong chu chay'],['zalo',v.zalo,'nut Zalo'],['facebook',v.facebook,'nut Facebook'],['page',v.page,'nut chuong'],['pageText',v.pageText,'chu tren nut chuong'],['banner1',v.banner1,'cau 1 dong chu chay'],['banner2',v.banner2,'cau 2 (SDT tu noi vao cuoi)'],['flashBar',v.flashTip,"thanh nhac Flash Sale ('' de tat)"],['flashCard',v.flashCard,"the truot len ('' de tat)"],['theme',v.theme,"'noel', 'tet' hoac '' (binh thuong)"],['tat',tat,'tinh nang tat bot']];
+  const L=[['phone',v.phone.replace(/[^\d+]/g,''),'SDT de bam goi'],['phoneText',v.phoneText,'SDT hien tren dong chu chay'],['zalo',v.zalo,'nut Zalo'],['facebook',v.facebook,'nut Facebook'],['page',v.page,'nut chuong'],['pageText',v.pageText,'chu tren nut chuong'],['banner1',v.banner1,'cau 1 dong chu chay'],['banner2',v.banner2,'cau 2 (SDT tu noi vao cuoi)'],['flashBar',v.flashTip,"thanh nhac Flash Sale ('' de tat)"],['flashCard',v.flashCard,"the truot len ('' de tat)"],['theme',v.theme,"'auto' tu doi theo lich, hoac 'noel', 'tet', ''"],['tat',tat,'tinh nang tat bot']];
   const rows=L.map(([k,val,c])=>pad('  '+k+': '+q(val)+',',58)+'// '+c);
   rows.push(pad('  ga4: '+ga,58)+'// gui su kien bam nut ve Google Analytics');
   const code='<script>\n/* ===== GOI TRANG TRI WEB CON'+(v.domain?' — '+v.domain:'')+' | CAU HINH (chi can sua o day) ===== */\nwindow.DGS_CFG = {\n'+rows.join('\n')+'\n};\n</'+'script>\n<script>\n/* ===== TAI MA CHINH (khong can sua) ===== */\n(function(){if(window.__dgsLoad)return;window.__dgsLoad=1;var R=\'KCT-GH-MAN/dgs-webcon\',K=\'dgs_ver\',v,d=0;try{v=localStorage.getItem(K)}catch(e){}function go(x){if(d)return;d=1;var s=document.createElement(\'script\');s.src=\'https://cdn.jsdelivr.net/gh/\'+R+\'@\'+(x||\'main\')+\'/dgs.js\';s.async=true;document.head.appendChild(s)}var c=window.fetch?fetch(\'https://raw.githubusercontent.com/\'+R+\'/main/version.json\',{cache:\'no-cache\'}).then(function(r){return r.json()}).then(function(j){var n=j&&j.v;if(/^[0-9a-f]{7,40}$/.test(n||\'\')){try{localStorage.setItem(K,n)}catch(e){}return n}}):Promise.reject();c.catch(function(){});if(v)go(v);else{c.then(go,function(){go()});setTimeout(function(){go()},2500)}})();\n</'+'script>\n';

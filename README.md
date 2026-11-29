@@ -39,8 +39,8 @@ Lưu ý: đừng trỏ thẳng thẻ GTM vào `@main` — jsDelivr giữ `@main`
 | `page`, `pageText` | Link và chữ của nút chuông |
 | `banner1`, `banner2` | 2 câu của dòng chữ chạy |
 | `flashBar`, `flashCard` | Câu trên thanh nhắc Flash Sale (trượt xuống thay dòng chữ chạy 6 giây khi vào trang) và thẻ trượt lên khi khách cuộn qua ô Flash. Thanh nhắc mặc định tắt (chỉ hiện khi điền câu vào `flashBar`). Thẻ trượt lên mặc định bật, để `flashCard: ''` thì tắt |
-| `theme` | `'noel'`, `'tet'` hoặc `''` |
-| `tat` | Tắt bớt phần: `banner, loc, yeuthich, vuaxem, lienhe, chuong, flash, chitiet, quaylai, toast, taithem, the, danhmuc, giagiam, muangay, hoizalo, lentop, anhbia` |
+| `theme` | `'auto'` (tự đổi theo lịch: Noel 20/11–1/1, Tết âm lịch −20/+8 ngày, 8/3, 30/4, 2/9, Trung thu, 20/10), hoặc cố định `'noel'`, `'tet'`, `''`. Xem thử ngày bất kỳ: thêm `?dgs_ngay=2027-01-20` vào địa chỉ |
+| `tat` | Tắt bớt phần: `banner, loc, yeuthich, vuaxem, lienhe, chuong, flash, chitiet, quaylai, toast, taithem, the, danhmuc, giagiam, muangay, hoizalo, lentop, anhbia, roi` (`roi` = hạt rơi theo mùa) |
 | `ga4` | Gửi sự kiện bấm nút về GA4 (`dgs_contact`, `dgs_follow_page`, `dgs_share`, `dgs_favorite`, `dgs_flash_tip`, `dgs_flash_card`, `dgs_price_drop`, `dgs_buybar`, `dgs_ask_zalo`, `dgs_to_top`, `dgs_cat_arrow`) |
 
 ## Ảnh trang trí
