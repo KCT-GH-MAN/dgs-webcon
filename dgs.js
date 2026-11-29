@@ -18,7 +18,7 @@ window.__dgsOk=(function(){var h=String(location.hostname).toLowerCase().replace
       TT={2026:'09-25',2027:'09-15',2028:'10-03',2029:'09-22',2030:'09-12',2031:'10-01'},
       t=new Date(y,d.getMonth(),d.getDate()),DAY=864e5,inR=function(a,b){return t>=a&&t<=b};
     for(var yy=y;yy<=y+1;yy++){if(TET[yy]){var tt=day(yy,TET[yy]);if(inR(new Date(tt-20*DAY),new Date(+tt+8*DAY)))return 'tet'}}
-    if(inR(day(y,'12-01'),day(y,'12-31'))||inR(day(y,'01-01'),day(y,'01-01')))return 'noel';
+    if(inR(day(y,'11-20'),day(y,'12-31'))||inR(day(y,'01-01'),day(y,'01-01')))return 'noel';
     if(inR(day(y,'03-01'),day(y,'03-08'))||inR(day(y,'10-13'),day(y,'10-20')))return 'phunu';
     if(inR(day(y,'04-25'),day(y,'05-01'))||inR(day(y,'08-28'),day(y,'09-02')))return 'thongnhat';
     if(TT[y]){var m=day(y,TT[y]);if(inR(new Date(m-10*DAY),new Date(+m+1*DAY)))return 'trungthu'}
