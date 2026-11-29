@@ -38,7 +38,7 @@ Lưu ý: đừng trỏ thẳng thẻ GTM vào `@main` — jsDelivr giữ `@main`
 | `zalo`, `facebook` | Link 2 nút liên hệ (để trống thì ẩn nút) |
 | `page`, `pageText` | Link và chữ của nút chuông |
 | `banner1`, `banner2` | 2 câu của dòng chữ chạy |
-| `flashBar`, `flashCard` | Câu trên thanh nhắc Flash Sale (trượt xuống thay dòng chữ chạy 6 giây khi vào trang) và thẻ trượt lên khi khách cuộn qua ô Flash. Để `''` thì tắt. Cấu hình cũ có `flashTip: ''` vẫn tắt được thanh nhắc |
+| `flashBar`, `flashCard` | Câu trên thanh nhắc Flash Sale (trượt xuống thay dòng chữ chạy 6 giây khi vào trang) và thẻ trượt lên khi khách cuộn qua ô Flash. Thanh nhắc mặc định tắt (chỉ hiện khi điền câu vào `flashBar`). Thẻ trượt lên mặc định bật, để `flashCard: ''` thì tắt |
 | `theme` | `'noel'`, `'tet'` hoặc `''` |
 | `tat` | Tắt bớt phần: `banner, loc, yeuthich, vuaxem, lienhe, chuong, flash, chitiet, quaylai, toast, taithem, the, danhmuc, giagiam, muangay, hoizalo, lentop, anhbia` |
 | `ga4` | Gửi sự kiện bấm nút về GA4 (`dgs_contact`, `dgs_follow_page`, `dgs_share`, `dgs_favorite`, `dgs_flash_tip`, `dgs_flash_card`, `dgs_price_drop`, `dgs_buybar`, `dgs_ask_zalo`, `dgs_to_top`, `dgs_cat_arrow`) |

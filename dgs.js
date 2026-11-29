@@ -1,4 +1,4 @@
-/*! DGS Webcon - goi trang tri web con CNLG | ban 1.6.0 | cau hinh dat trong window.DGS_CFG (the GTM cua tung web) */
+/*! DGS Webcon - goi trang tri web con CNLG | ban 1.6.1 | cau hinh dat trong window.DGS_CFG (the GTM cua tung web) */
 /* ===== DANH SACH TEN MIEN DUOC DUNG GOI (them khach: them 1 dong; ngung bao tri: xoa dong do) ===== */
 var DGS_ALLOW=[
   'deal.giasock.com'
@@ -226,7 +226,7 @@ window.__dgsOk=(function(){var h=String(location.hostname).toLowerCase().replace
   function ftip(){
     if(ftDone)return;
     if(cf('flashTip','x')===''){ftDone=true;return}
-    var t=cf('flashBar','Hôm nay có Flash Deal giá sốc');
+    var t=cf('flashBar','');
     if(!QF())return;
     ftDone=true;
     try{if(sessionStorage.getItem('dgs_ftip'))return;sessionStorage.setItem('dgs_ftip','1')}catch(x){}
