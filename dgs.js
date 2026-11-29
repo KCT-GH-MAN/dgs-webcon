@@ -390,7 +390,7 @@ window.__dgsOk=(function(){var h=String(location.hostname).toLowerCase().replace
   /* ===== hieu ung roi theo mua: nhe, ~20 giay roi tu dung ===== */
   var fallDone=false;
   function fall(){
-    if(fallDone)return;fallDone=true;var pt=PT[TH];if(!pt)return;
+    if(fallDone)return;fallDone=true;var pt=PT[TH];if(!pt)return;try{if(sessionStorage.getItem('dgs_fall'))return;sessionStorage.setItem('dgs_fall','1')}catch(x){}
     try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(x){}
     var w=document.createElement('div');w.id='dgs-fall';w.setAttribute('aria-hidden','true');if(pt.up)w.className='up';
     var n=innerWidth<768?12:20,h='';
