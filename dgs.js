@@ -394,7 +394,7 @@ window.__dgsOk=(function(){var h=String(location.hostname).toLowerCase().replace
     try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(x){}
     var w=document.createElement('div');w.id='dgs-fall';w.setAttribute('aria-hidden','true');if(pt.up)w.className='up';
     var n=innerWidth<768?12:20,h='';
-    for(var i=0;i<n;i++){var sz=pt.up?(18+Math.random()*12):(12+Math.random()*12),du=(pt.up?11:8)+Math.random()*5,de=Math.random()*7,dx=(Math.random()*80-40)|0,r=(Math.random()*360-180)|0;
+    for(var i=0;i<n;i++){var sz=pt.up?(28+Math.random()*12):(16+Math.random()*12),du=(pt.up?11:8)+Math.random()*5,de=Math.random()*7,dx=(Math.random()*80-40)|0,r=(Math.random()*360-180)|0;
       h+='<span style="left:'+(Math.random()*96).toFixed(1)+'%;font-size:'+sz.toFixed(0)+'px;animation-duration:'+du.toFixed(1)+'s;animation-delay:'+de.toFixed(1)+'s;--dx:'+dx+'px;--r:'+r+'deg;opacity:'+(.55+Math.random()*.4).toFixed(2)+'">'+pt.c[i%pt.c.length]+'</span>'}
     w.innerHTML=h;document.body.appendChild(w);
     var vis=function(){w.classList.toggle('pause',document.hidden)};document.addEventListener('visibilitychange',vis);
