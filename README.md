@@ -12,9 +12,25 @@ Gói chỉ chạy trên các tên miền có trong danh sách `DGS_ALLOW` ở đ
 
 - Thêm khách: thêm một dòng tên miền (không có `https://`, không có `www.`), ví dụ `'shop.abc.vn'`, nhớ dấu phẩy giữa các dòng.
 - Khách ngừng bảo trì: xoá dòng đó.
-- Sau khi sửa: commit lên `main` rồi xoá bộ nhớ đệm jsDelivr (xem mục Cập nhật).
+- Sau khi sửa: commit lên `main` và cập nhật `version.json` (xem mục Cập nhật).
 
-## Cài cho một web mới
+## Nhận khách chưa có mã GTM (mình cấp mã)
+
+Ô "Google Tag Manager ID" trong quản trị web con chỉ nhận một mã. Khách chưa có mã (hoặc không đăng nhập được vào container của mã cũ) thì mình tạo container trong tài khoản GTM **DealGiaSock** của mình rồi gửi mã cho khách. Mình giữ quyền bật/tắt: khách ngừng gia hạn thì tạm dừng thẻ hoặc xoá tên miền khỏi `DGS_ALLOW`.
+
+Container mẫu: **Mau - Goi trang tri Webcon** (GTM-PDKZFZ9R), có sẵn thẻ "Giao diện Glass" với các ô VIẾT HOA cần thay. Mẫu không xuất bản, không gắn vào web nào.
+
+1. Xin khách: tên miền web con, SĐT, link Zalo, link Facebook, link Fanpage (hoặc khách tự điền ở trang Tạo mã rồi gửi mã lại).
+2. GTM → Tất cả tài khoản → **DealGiaSock** → dấu 3 chấm → **Tạo vùng chứa**. Tên = tên miền khách, nền tảng **Web**.
+3. Thẻ → Mới → **HTML tùy chỉnh**, dán mã từ trang Tạo mã (hoặc mã của container mẫu đã thay thông tin), đặt tên "Giao diện Glass", kích hoạt **All Pages**, Lưu.
+4. Gửi → Xuất bản (tên phiên bản: "Cài gói trang trí").
+5. Thêm tên miền khách vào `DGS_ALLOW`, commit, cập nhật `version.json`.
+6. Gửi khách mã GTM-XXXXXXX của container vừa tạo. Khách dán vào **Quản trị web → Google Tag Manager ID**, Lưu.
+7. Mở web khách kiểm tra (đợi tối đa 5 phút): nút Zalo/Facebook, dòng chữ chạy, hạt rơi.
+
+Lưu ý: nếu khách từng dùng mã cũ để xác minh Google Search Console, sau khi đổi mã thì xác minh lại bằng cách khác (thẻ HTML hoặc DNS).
+
+## Cài cho một web mới (khách đã có GTM riêng)
 
 0. Thêm tên miền của khách vào `DGS_ALLOW` (mục trên).
 1. Mở Google Tag Manager của web, tạo thẻ **HTML tùy chỉnh**, kích hoạt **All Pages**.
