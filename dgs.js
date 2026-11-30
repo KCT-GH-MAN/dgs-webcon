@@ -173,7 +173,7 @@ window.__dgsOk=(function(){var h=String(location.hostname).toLowerCase().replace
   /* khoi the nho ngay truoc danh sach chinh (cung muc 'Goi y hom nay') */
   function lead(g){var gs=[].slice.call(document.querySelectorAll('.grid.lg\\:grid-cols-6')),i=gs.indexOf(g),p=i>0?gs[i-1]:null;
     if(p&&p.children.length<=4){var d=g.getBoundingClientRect().top-p.getBoundingClientRect().bottom;if(d>=0&&d<160)return p}return g}
-  function all(){var g=MG();return g?[].slice.call(g.querySelectorAll(':scope > div[data-dgs]')):[]}
+  function all(){var g=MG();if(!g)return [];var l=lead(g),r=[].slice.call(g.querySelectorAll(':scope > div[data-dgs]'));return l!==g?[].slice.call(l.querySelectorAll(':scope > div[data-dgs]')).concat(r):r}
   function reorder(){nextOrd=0;var l=all();arrange(l);applyFilter(l)}
   function tools(){
     var g=MG();if(!g)return;var ex=document.getElementById('dgs-tools'),at=lead(g);
@@ -467,7 +467,7 @@ window.__dgsOk=(function(){var h=String(location.hostname).toLowerCase().replace
   var lastLoad=0,moreIO=null;
   var busy=false;
   function scan(){busy=false;fresh=[];document.querySelectorAll('.grid.lg\\:grid-cols-6 > div:not([data-dgs])').forEach(function(c){run('the',function(){card(c)})});
-    if(fresh.length){var mg=MG();fresh=fresh.filter(function(c){return c.parentElement===mg});if(fresh.length){if(mode!=='def')arrange(fresh);if(filt!=='all')applyFilter(fresh)}}
+    if(fresh.length){var mg=MG();var lg=mg&&lead(mg);fresh=fresh.filter(function(c){return c.parentElement===mg||c.parentElement===lg});if(fresh.length){if(mode!=='def')arrange(fresh);if(filt!=='all')applyFilter(fresh)}}
     if(favDirty){favDirty=0;lsSet('dgs_fav',lsGet('dgs_fav'))}
     run('banner',countdown);run('loc',tools);run('yeuthich',favCount);run('vuaxem',recent);run('lienhe',keepContact);run('lienhe',hats);run('chuong',follow);run('flash',ftip);run('danhmuc',catHint);run('chitiet',detail);run('quaylai',restore);run('toast',newToast);run('taithem',autoMore);run('giagiam',dropNote);run('muangay',buyBar);run('lentop',toTop);run('anhbia',bannerFit);run('roi',fall)}
   new MutationObserver(function(){if(!busy){busy=true;setTimeout(scan,120)}}).observe(document.body,{childList:true,subtree:true});
