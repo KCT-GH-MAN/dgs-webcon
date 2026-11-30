@@ -46,7 +46,7 @@ window.__dgsOk=(function(){var h=String(location.hostname).toLowerCase().replace
     es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('dgs-in');io.unobserve(e.target)}});
   },{rootMargin:'0px 0px -40px 0px'}):null;
   /* giao dien moi: gia nam cung hang voi 'Da ban' -> chen dong phu ben duoi ca hang */
-  function anchor(sale){var a=sale.closest('.ant-space')||sale,p=a.parentElement;return p&&/\bitems-center\b/.test(p.className)&&p.children.length>1?p:a}
+  function anchor(sale){var a=sale.closest('.ant-space')||sale,p=a.parentElement;return p&&/\bitems-center\b/.test(p.className)&&!/ant-space/.test(p.className)?p:a}
   function card(c){
     if(c.dataset.dgs||!c.querySelector('a[href*="_p"]')) return; c.dataset.dgs='1';
     var old=c.querySelector('.line-through'), sale=c.querySelector('.text-lg.text-red-500,.font-semibold.text-orange-600'), d=c.querySelector('.bg-yellow-300');
@@ -170,16 +170,19 @@ window.__dgsOk=(function(){var h=String(location.hostname).toLowerCase().replace
     list.forEach(function(c){c.style.order=mode==='def'?'':(++nextOrd)})}
   function applyFilter(list){list.forEach(function(c){c.classList.toggle('dgs-off',!FILT[filt](c))})}
   function MG(){var b=null,n=-1;[].forEach.call(document.querySelectorAll('.grid.lg\\:grid-cols-6'),function(g){var k=g.querySelectorAll(':scope > div[data-dgs]').length;if(k>n){n=k;b=g}});return b}
+  /* khoi the nho ngay truoc danh sach chinh (cung muc 'Goi y hom nay') */
+  function lead(g){var gs=[].slice.call(document.querySelectorAll('.grid.lg\\:grid-cols-6')),i=gs.indexOf(g),p=i>0?gs[i-1]:null;
+    if(p&&p.children.length<=4){var d=g.getBoundingClientRect().top-p.getBoundingClientRect().bottom;if(d>=0&&d<160)return p}return g}
   function all(){var g=MG();return g?[].slice.call(g.querySelectorAll(':scope > div[data-dgs]')):[]}
   function reorder(){nextOrd=0;var l=all();arrange(l);applyFilter(l)}
   function tools(){
-    var g=MG();if(!g)return;var ex=document.getElementById('dgs-tools');
-    if(ex){if(ex.nextElementSibling===g)return;if(g.children.length<12)return;g.parentElement.insertBefore(ex,g);reorder();return}
+    var g=MG();if(!g)return;var ex=document.getElementById('dgs-tools'),at=lead(g);
+    if(ex){if(ex.nextElementSibling===at)return;if(g.children.length<12)return;at.parentElement.insertBefore(ex,at);reorder();return}
     if(g.children.length<12&&document.querySelectorAll('.grid.lg\\:grid-cols-6').length>1)return;
     var w=document.createElement('div');w.id='dgs-tools';
     w.innerHTML='<label class="dgs-sort">Xem theo: <select><option value="def">Mặc định</option><option value="rnd">Ngẫu nhiên</option><option value="hot">% Giảm nhiều nhất</option><option value="asc">Giá thấp → cao</option><option value="desc">Giá cao → thấp</option><option value="new">Mới nhất</option></select></label>'+
       '<div class="dgs-chips"><button data-f="all">Tất cả</button><button data-f="lt100">Dưới 100k</button><button data-f="m300">100k–300k</button><button data-f="gt300">Trên 300k</button><button data-f="off70">Giảm ≥70%</button></div><button type="button" class="dgs-favbtn">♥ Yêu thích (0)</button>';
-    g.parentElement.insertBefore(w,g);
+    at.parentElement.insertBefore(w,at);
     var sel=w.querySelector('select');sel.value=mode;
     sel.addEventListener('change',function(){mode=sel.value;try{localStorage.setItem('dgs_sort',mode)}catch(x){}reorder()});
     var bs=w.querySelectorAll('.dgs-chips button');
