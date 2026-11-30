@@ -411,6 +411,8 @@ window.__dgsOk=(function(){var h=String(location.hostname).toLowerCase().replace
   function catHint(){
     var a=document.querySelector('a[href="/flash-sale"]');if(!a)return;var row=a.parentElement,box=row&&row.parentElement;
     if(!box||row.classList.contains('dgs-catrow')||row.children.length<3)return;
+    /* giao dien moi (11/2026): CNLG da tu lam cuon ngang + mui ten -> khong can */
+    if(/grid-flow-col/.test(row.className)||getComputedStyle(row).overflowX==='auto')return;
     row.classList.add('dgs-catrow');box.classList.add('dgs-catbox');
     /* bao cho thanh truot cua CNLG tinh lai kich thuoc o (nhich khung 1px roi tra lai) */
     box.style.width='calc(100% - 1px)';setTimeout(function(){box.style.width=''},120);
