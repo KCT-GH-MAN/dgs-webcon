@@ -1,4 +1,4 @@
-/*! DGS Webcon - goi trang tri web con CNLG | ban 2.0.0 | cau hinh dat trong window.DGS_CFG (the GTM cua tung web) */
+/*! DGS Webcon - goi trang tri web con CNLG | ban 2.0.1 | cau hinh dat trong window.DGS_CFG (the GTM cua tung web) */
 /* ===== DANH SACH TEN MIEN DUOC DUNG GOI (them khach: them 1 dong; ngung bao tri: xoa dong do) ===== */
 var DGS_ALLOW=[
   'deal.giasock.com'
@@ -23,6 +23,11 @@ var DGS_SHEET='https://docs.google.com/spreadsheets/d/e/2PACX-1vRf3EHx3SWDf4UQc2
     if(!k){if(String(R[i][0]).trim()==='domain')k=R[i];continue}
     var d=String(R[i][0]||'').trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').replace(/\/.*$/,'');
     if(d===H){var o={};for(j=0;j<k.length;j++)o[String(k[j]).trim()]=R[i][j];return o}}return null}
+  /* chu de chon tu danh sach tieng Viet tren bang (van nhan ma cu: auto/noel/tet/phunu/thongnhat/trungthu/tat) */
+  function thm(v){var x=String(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0111/g,'d');
+    if(/auto|tu dong|theo lich/.test(x))return 'auto';if(/noel|giang sinh/.test(x))return 'noel';if(/\btet\b/.test(x))return 'tet';
+    if(/8\/3|20\/10|phu ?nu/.test(x))return 'phunu';if(/30\/4|2\/9|thong ?nhat|quoc khanh/.test(x))return 'thongnhat';
+    if(/trung ?thu/.test(x))return 'trungthu';if(/tat|khong/.test(x))return '';return x}
   function apply(o){if(!o)return;var on=function(v){return String(v).trim().toUpperCase()!=='FALSE'};
     if(!on(o.kich_hoat)){window.__dgsOk=false;return}
     var m=String(o.het_han||'').match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
@@ -31,7 +36,7 @@ var DGS_SHEET='https://docs.google.com/spreadsheets/d/e/2PACX-1vRf3EHx3SWDf4UQc2
     FEAT.forEach(function(f){if(f in o&&!on(o[f]))off.push(f)});C.tat=off.join(',');
     if('ga4' in o)C.ga4=on(o.ga4);
     TXT.forEach(function(f){var v=o[f];if(v==null||String(v).trim()==='')return;v=String(v).trim();if(v==='-')v='';
-      if(f==='theme'){v=v.toLowerCase();if(v==='tat'||v==='tắt')v=''}if(f==='phone'&&/^\d{9}$/.test(v))v='0'+v;C[f]=v});
+      if(f==='theme')v=thm(v);if(f==='phone'&&/^\d{9}$/.test(v))v='0'+v;C[f]=v});
     if('flashBar' in o&&String(o.flashBar).trim()==='')C.flashBar=''}
   try{c=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
   if(c&&c.h===H)apply(c.r);
