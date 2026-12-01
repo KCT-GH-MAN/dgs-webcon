@@ -14,6 +14,19 @@ Gói chỉ chạy trên các tên miền có trong danh sách `DGS_ALLOW` ở đ
 - Khách ngừng bảo trì: xoá dòng đó.
 - Sau khi sửa: commit lên `main` và cập nhật `version.json` (xem mục Cập nhật).
 
+## Bảng điều khiển (Google Trang tính) — từ bản 2.0.0
+
+Bảng: **DGS - Bảng điều khiển web con** trong Google Drive của anh (https://docs.google.com/spreadsheets/d/1VuD9LPzxU81rajUafZfQs5HIXPL8mmFyZ1Txz06AiBQ/edit), đã "Xuất bản lên web" dạng CSV (chỉ đọc), tự xuất bản lại khi sửa.
+
+- Mỗi dòng (từ dòng 3) = một web con, cột A là tên miền (vd `deal.giasock.com`). Hàng 2 là mã cột, **không sửa hàng 2**.
+- **Kích hoạt gói** bỏ tích, hoặc **Hết hạn** (dd/mm/yyyy) đã qua → gói tắt hẳn trên web đó.
+- Các cột tính năng: tích = bật, bỏ tích = tắt.
+- Chủ đề: `auto`, `noel`, `tet`, `phunu`, `thongnhat`, `trungthu`, `tat`.
+- Ô chữ (SĐT, Zalo, câu chạy…): để trống = dùng giá trị trong thẻ GTM; ghi `-` = ẩn phần đó.
+- Web áp dụng sau khoảng 2–5 phút (Google cần vài phút để cập nhật bản công bố), ở lần tải trang kế tiếp.
+- Web có trong bảng thì bảng thắng thẻ GTM; web không có trong bảng thì dùng thẻ GTM như cũ.
+- Thêm khách mới: thêm 1 dòng (kéo ô tích từ dòng trên xuống), vẫn cần thêm tên miền vào `DGS_ALLOW`.
+
 ## Nhận khách chưa có mã GTM (mình cấp mã)
 
 Ô "Google Tag Manager ID" trong quản trị web con chỉ nhận một mã. Khách chưa có mã (hoặc không đăng nhập được vào container của mã cũ) thì mình tạo container trong tài khoản GTM **DealGiaSock** của mình rồi gửi mã cho khách. Mình giữ quyền bật/tắt: khách ngừng gia hạn thì tạm dừng thẻ hoặc xoá tên miền khỏi `DGS_ALLOW`.
