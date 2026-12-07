@@ -1,4 +1,4 @@
-/*! DGS Webcon - goi trang tri web con CNLG | ban 2.2.0 | cau hinh dat trong window.DGS_CFG (the GTM cua tung web) */
+/*! DGS Webcon - goi trang tri web con CNLG | ban 2.2.1 | cau hinh dat trong window.DGS_CFG (the GTM cua tung web) */
 /* ===== DANH SACH TEN MIEN DUOC DUNG GOI (them khach: them 1 dong; ngung bao tri: xoa dong do) ===== */
 var DGS_ALLOW=[
   'deal.giasock.com'
@@ -312,10 +312,21 @@ var DGS_SHEET='https://docs.google.com/spreadsheets/d/e/2PACX-1vRf3EHx3SWDf4UQc2
       if(gone){off+=500;if(off>=7000){clearInterval(iv);fcard()}}else off=0;
     },500);
   }
+  function fsOn(cb){
+    if(/[?&]dgs_fcard=1/.test(location.search))return cb(true);
+    try{var c=JSON.parse(sessionStorage.getItem('dgs_fs')||'null');if(c&&Date.now()-c.t<6e5)return cb(c.v)}catch(x){}
+    var tid=null;try{var m=/tenant_id\\?"\s*:\s*\\?"?(\d+)/.exec(document.documentElement.innerHTML);if(m)tid=m[1]}catch(x){}
+    var h={'Content-Type':'application/json'};if(tid){h['x-tenant-id']=tid;h['x-tenant-domain']=location.hostname}
+    var done=function(v){try{sessionStorage.setItem('dgs_fs',JSON.stringify({t:Date.now(),v:v}))}catch(x){}cb(v)};
+    try{fetch('/api/proxy/bff/variations/search',{method:'POST',credentials:'same-origin',headers:h,body:JSON.stringify({is_flash_sale:'T',page_num:1,page_size:1,in_stock_mode:'I'})})
+      .then(function(r){return r.json()}).then(function(j){done(!!(j&&j.data&&j.data.total_records>0))},function(){cb(false)})}catch(x){cb(false)}
+  }
   function fcard(){
     if(/^\/flash-sale/.test(location.pathname)||document.getElementById('dgs-fcard'))return;
     var DEF='Hôm nay có Flash Deal giá sốc đang chờ bạn!',t=cf('flashCard',DEF);if(!t)return;
     /* 2.1.0: cho khach dong bang cookie cua web roi moi hien (toi da 2 phut) */
+    /* 2.2.1: chi hien khi web con DANG co Flash Sale con hang (hoi dung API ma trang /flash-sale dung) */
+    if(!fcard.ok){if(fcard.chk)return;fcard.chk=1;fsOn(function(v){if(v){fcard.ok=1;fcard()}});return}
     var ck=document.querySelector('[data-testid="cookie-consent-banner"]');
     if(ck&&ck.isConnected&&(fcard.w=(fcard.w||0)+1)<120){setTimeout(fcard,1000);return}
     /* 2.1.0: cau chu + bieu tuong theo dip le (khi chu the chua sua cau) */
