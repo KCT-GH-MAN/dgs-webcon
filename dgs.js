@@ -1,4 +1,4 @@
-/*! DGS Webcon - goi trang tri web con CNLG | ban 2.2.1 | cau hinh dat trong window.DGS_CFG (the GTM cua tung web) */
+/*! DGS Webcon - goi trang tri web con CNLG | ban 2.2.2 | cau hinh dat trong window.DGS_CFG (the GTM cua tung web) */
 /* ===== DANH SACH TEN MIEN DUOC DUNG GOI (them khach: them 1 dong; ngung bao tri: xoa dong do) ===== */
 var DGS_ALLOW=[
   'deal.giasock.com'
@@ -293,7 +293,7 @@ var DGS_SHEET='https://docs.google.com/spreadsheets/d/e/2PACX-1vRf3EHx3SWDf4UQc2
     var t=cf('flashBar','');
     if(!QF())return;
     ftDone=true;
-    try{if(sessionStorage.getItem('dgs_ftip'))return;sessionStorage.setItem('dgs_ftip','1')}catch(x){}
+    try{if(sessionStorage.getItem('dgs_ftip'))return;if(t)sessionStorage.setItem('dgs_ftip','1')}catch(x){}
     var st=0;/* 1: khach da bam vao thanh */
     /* B: thanh mong truot xuong thay cho dong chu chay trong 6 giay */
     if(t)setTimeout(function(){
@@ -314,7 +314,7 @@ var DGS_SHEET='https://docs.google.com/spreadsheets/d/e/2PACX-1vRf3EHx3SWDf4UQc2
   }
   function fsOn(cb){
     if(/[?&]dgs_fcard=1/.test(location.search))return cb(true);
-    try{var c=JSON.parse(sessionStorage.getItem('dgs_fs')||'null');if(c&&Date.now()-c.t<6e5)return cb(c.v)}catch(x){}
+    try{var c=JSON.parse(sessionStorage.getItem('dgs_fs')||'null');if(c&&Date.now()-c.t<(c.v?6e5:18e4))return cb(c.v)}catch(x){}
     var tid=null;try{var m=/tenant_id\\?"\s*:\s*\\?"?(\d+)/.exec(document.documentElement.innerHTML);if(m)tid=m[1]}catch(x){}
     var h={'Content-Type':'application/json'};if(tid){h['x-tenant-id']=tid;h['x-tenant-domain']=location.hostname}
     var done=function(v){try{sessionStorage.setItem('dgs_fs',JSON.stringify({t:Date.now(),v:v}))}catch(x){}cb(v)};
@@ -326,7 +326,7 @@ var DGS_SHEET='https://docs.google.com/spreadsheets/d/e/2PACX-1vRf3EHx3SWDf4UQc2
     var DEF='Hôm nay có Flash Deal giá sốc đang chờ bạn!',t=cf('flashCard',DEF);if(!t)return;
     /* 2.1.0: cho khach dong bang cookie cua web roi moi hien (toi da 2 phut) */
     /* 2.2.1: chi hien khi web con DANG co Flash Sale con hang (hoi dung API ma trang /flash-sale dung) */
-    if(!fcard.ok){if(fcard.chk)return;fcard.chk=1;fsOn(function(v){if(v){fcard.ok=1;fcard()}});return}
+    if(!fcard.ok){if(fcard.chk)return;fcard.chk=1;fsOn(function(v){fcard.chk=0;if(v){fcard.ok=1;fcard()}else ftDone=false});return}
     var ck=document.querySelector('[data-testid="cookie-consent-banner"]');
     if(ck&&ck.isConnected&&(fcard.w=(fcard.w||0)+1)<120){setTimeout(fcard,1000);return}
     /* 2.1.0: cau chu + bieu tuong theo dip le (khi chu the chua sua cau) */
@@ -339,6 +339,7 @@ var DGS_SHEET='https://docs.google.com/spreadsheets/d/e/2PACX-1vRf3EHx3SWDf4UQc2
       TC={noel:['Quà Noel giá sốc','Flash Deal đang chờ bạn','Mở quà ngay →'],tet:['Lộc đầu xuân','Flash Deal giá sốc đón Tết','Hái lộc ngay →'],
         phunu:['Quà tặng phái đẹp','Flash Deal dành cho nàng','Chọn quà ngay →'],thongnhat:['Mừng đại lễ','Flash Deal giá sốc ngày lễ','Săn deal ngay →'],
         trungthu:['Rước đèn săn deal','Flash Deal mùa trăng rằm','Rước deal ngay →']},tc=t===DEF&&TC[TH];
+    try{sessionStorage.setItem('dgs_ftip','1')}catch(x){}
     var d=document.createElement('div');d.id='dgs-fcard';d.style.setProperty('--t','8s');
     d.innerHTML='<span class="ic">'+(IC[TH]||'<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M13 2 3 14h8l-1 8 10-12h-8z"/></svg>')+'</span>';
     var sp=document.createElement('span');sp.className='tx';
