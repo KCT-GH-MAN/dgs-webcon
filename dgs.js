@@ -1,4 +1,4 @@
-/*! DGS Webcon - goi trang tri web con CNLG | ban 2.2.2 | cau hinh dat trong window.DGS_CFG (the GTM cua tung web) */
+/*! DGS Webcon - goi trang tri web con CNLG | ban 2.2.3 | cau hinh dat trong window.DGS_CFG (the GTM cua tung web) */
 /* ===== DANH SACH TEN MIEN DUOC DUNG GOI (them khach: them 1 dong; ngung bao tri: xoa dong do) ===== */
 var DGS_ALLOW=[
   'deal.giasock.com'
@@ -282,7 +282,9 @@ var DGS_SHEET='https://docs.google.com/spreadsheets/d/e/2PACX-1vRf3EHx3SWDf4UQc2
   }
   /* loi nhac Flash Sale (1 lan / phien): A = bong bong canh tia set khi mo trang;
      B = the truot len o day man hinh neu khach bo qua A va cuon qua o Flash Sale 7 giay. Bam x o A thi khong hien B */
-  var ftDone=false,QF=function(){return document.querySelector('a[href="/flash-sale"]')};
+  var ftDone=false,QF=function(){/* 2.2.3: CNLG them banner Flash an (dau tien trong trang) -> chon o Flash Sale dang hien */
+    var L=document.querySelectorAll('a[href="/flash-sale"]'),f=null;for(var i=0;i<L.length;i++){var a=L[i];if(a.offsetParent===null&&getComputedStyle(a).position!=='fixed')continue;
+      if(a.querySelector('img[src*="flash"],.lucide-zap')||/flash/i.test(a.textContent))return a;f=f||a}return f};
   function hl(el,t){el.textContent=t;el.innerHTML=el.innerHTML.replace('Flash Deal','<b>Flash Deal</b>').replace('⚡','<span class="z">⚡</span>')}
   function fx(){var f='',n=TH,pt=PT[n];if(pt&&!pt.up)for(var k=0;k<7;k++)f+='<s style="left:'+(4+k*13+Math.random()*6|0)+'%;font-size:'+(8+Math.random()*5|0)+'px;animation-duration:'+(3+Math.random()*2.5).toFixed(1)+'s;animation-delay:-'+(Math.random()*4).toFixed(1)+'s">'+pt.c[k%pt.c.length]+'</s>';
     return '<em>'+f+'</em><u></u><i aria-label="Đóng">×</i>'+(PTH[n]?'<s class="cap"></s>':'')}
