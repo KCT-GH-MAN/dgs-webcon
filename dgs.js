@@ -73,9 +73,13 @@ var DGS_SHEET='https://docs.google.com/spreadsheets/d/e/2PACX-1vRf3EHx3SWDf4UQc2
   if(!PTH[TH])document.documentElement.classList.add('dgs-nonoel');if(TH)document.documentElement.classList.add('dgs-t-'+TH);
   /* 2.3.0: khach tu chon kieu nut Zalo/Facebook (1-5, tu doi theo dip) va hinh truoc dong chu chay */
   var XC=(function(){var qs=function(k){var m=location.search.match(new RegExp('[?&]'+k+'=([^&]+)'));return m?decodeURIComponent(m[1]):null};
-    var n=(String(qs('dgs_nut')||cf('nut','1')).match(/[1-5]/)||['1'])[0];
-    var x=String(qs('dgs_hinh')||cf('hinh','hac')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0111/g,'d'),h='hac';
-    var mm=x.match(/\bh([1-5])\b/);if(mm)h='H'+mm[1];else if(/trong/.test(x))h='H1';else if(/ban do/.test(x))h='H2';else if(/cot moc|moc/.test(x))h='H4';else if(/thuyen/.test(x))h='H5';else if(/\bco\b/.test(x))h='H3';else if(/khong|tat/.test(x))h='khong';
+    var nz=function(v){return String(v||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\u0111/g,'d')};
+    var day=Math.floor((Date.now()+252e5)/864e5),LT={noel:'noel|giang sinh|n',tet:'tet|t',phunu:'8\\/3|20\\/10|phu ?nu|p',thongnhat:'30\\/4|2\\/9|thong ?nhat|quoc khanh|q',trungthu:'trung ?thu|m'}[TH]||'x';
+    /* 2.4.0: kieu nut chon rieng tung dip: "N2 T4 P1 Q3 M5" (thieu dip nao -> kieu 1), hoac 1 so cho ca nam, hoac "Ngau nhien" (doi moi ngay) */
+    var xn=nz(qs('dgs_nut')||cf('nut','1')),n='1',mm=xn.match(new RegExp('(^|[^a-z0-9])(?:'+LT+')\\s*(?:kieu)?\\s*[:=-]?\\s*([1-5])(?![0-9])'));
+    if(mm)n=mm[2];else if(/ngau nhien|random/.test(xn))n=String(1+(day*7+LT.length)%5);else if(!/[a-z\/]/.test(xn)){var d=xn.match(/[1-5]/);if(d)n=d[0]}
+    var x=nz(qs('dgs_hinh')||cf('hinh','hac')),h='hac';
+    var m2=x.match(/\bh([1-5])\b/);if(m2)h='H'+m2[1];else if(/ngau nhien|random/.test(x))h='H'+(1+day%5);else if(/trong/.test(x))h='H1';else if(/ban do/.test(x))h='H2';else if(/cot moc|moc/.test(x))h='H4';else if(/thuyen/.test(x))h='H5';else if(/\bco\b/.test(x))h='H3';else if(/khong|tat/.test(x))h='khong';
     return ['dgs-nut-'+n,'dgs-hinh-'+h]})();
   XC.forEach(function(c){document.documentElement.classList.add(c)});
   /* 2.0.3: CNLG (React) ve lai the <html>/<body> khi nap trang -> mat lop chu de va hat roi; giu lai trong 30 giay dau */
