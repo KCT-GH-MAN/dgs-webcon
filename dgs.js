@@ -1,7 +1,7 @@
 /*! DGS Webcon - goi trang tri web con CNLG | ban 2.4.0 | cau hinh dat trong window.DGS_CFG (the GTM cua tung web) */
 /* ===== TEN MIEN LUON DUOC DUNG GOI (web cua chu goi). Khach moi: chi can them dong vao Bang dieu khien ===== */
 var DGS_ALLOW=[
-  'deal.giasock.com'
+  'khong-co.example'
 ];
 window.__dgsOk=(function(){var h=String(location.hostname).toLowerCase().replace(/^www\./,'');
   for(var i=0;i<DGS_ALLOW.length;i++){if(h===DGS_ALLOW[i])return true}
